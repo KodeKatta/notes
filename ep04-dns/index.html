@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DNS notes · KodeKatta EP04</title>
+  <meta name="description" content="Free notes for KodeKatta Zero to Architect episode 4: how DNS turns a name into an IP address, the 13 root servers, DNS records, TTL, DNS security, and interview answers. Every command from the video.">
+  <meta property="og:title" content="DNS: How the Internet Finds Any Website · free notes">
+  <meta property="og:description" content="Every command from the video, all 13 root servers, the security checklist and the interview answers, in one PDF.">
+  <meta property="og:image" content="https://kodekatta.github.io/notes/ep04-dns/cover.jpg">
+  <meta property="og:url" content="https://kodekatta.github.io/notes/ep04-dns/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/kodekatta-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <img src="../assets/kodekatta-logo.png" alt="">
+    <a class="brand" href="../">Kode<span>Katta</span> notes</a>
+    <nav><a href="https://www.youtube.com/@KodeKatta">YouTube</a><a href="https://www.instagram.com/kodekatta">Instagram</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="eyebrow">Zero → Architect · Episode 04</div>
+  <h1>DNS: How the Internet Finds Any Website</h1>
+  <p class="lead">You type google.com and the page opens, but your computer has no idea what google.com means. These notes walk through how DNS turns that name into an IP address, with every command from the video so you can try it yourself.</p>
+
+  <div class="actions">
+    <a class="btn primary" href="kodekatta-ep04-dns-notes.pdf" download>⬇ Download the notes (PDF, 10 pages)</a>
+    <a class="btn" href="https://www.youtube.com/@KodeKatta">▶ Watch the episode</a>
+  </div>
+  <p class="small">Free, no sign-up. Share it with anyone who's learning.</p>
+
+  <h2>What's inside</h2>
+  <ol class="inside">
+    <li>DNS in one picture</li>
+    <li>The lookup, step by step, and recursive vs iterative (an interview favourite)</li>
+    <li>All 13 root servers, and how to see the list yourself</li>
+    <li>DNS records (A, AAAA, CNAME, MX, TXT, NS), where you add them, and beginner mistakes</li>
+    <li>TTL, caching and "propagation": what to do before moving a website</li>
+    <li>Command cheat sheet</li>
+    <li>DNS security: spoofing, DNSSEC, DNS over HTTPS, and how to protect yourself</li>
+    <li>DNS for architects: geo-routing and failover</li>
+    <li>Interview answers, follow-up questions and a 30-second recap</li>
+  </ol>
+
+  <h2>Try it yourself</h2>
+  <p>Every command from the video. They only read public DNS data, so they're safe to run on any computer.</p>
+
+  <h3>Windows (PowerShell)</h3>
+  <div class="cmd"><div class="what">List the root servers</div><div class="line"><code>nslookup -type=NS . 1.1.1.1</code><button>Copy</button></div></div>
+  <div class="cmd"><div class="what">Find a domain's mail servers (MX records)</div><div class="line"><code>nslookup -type=MX gmail.com 1.1.1.1</code><button>Copy</button></div></div>
+  <div class="cmd"><div class="what">Look up a name, with its TTL</div><div class="line"><code>Resolve-DnsName google.com -Server 1.1.1.1</code><button>Copy</button></div></div>
+  <div class="cmd"><div class="what">See DNSSEC block a domain with a broken signature</div><div class="line"><code>Resolve-DnsName dnssec-failed.org -Server 1.1.1.1</code><button>Copy</button></div></div>
+  <div class="cmd"><div class="what">Clear your computer's DNS cache (run as administrator)</div><div class="line"><code>ipconfig /flushdns</code><button>Copy</button></div></div>
+
+  <h3>Mac / Linux</h3>
+  <div class="cmd"><div class="what">List the root servers</div><div class="line"><code>dig NS .</code><button>Copy</button></div></div>
+  <div class="cmd"><div class="what">Follow the whole lookup: root, then .com, then Google's own servers</div><div class="line"><code>dig +trace google.com</code><button>Copy</button></div></div>
+  <div class="cmd"><div class="what">Find a domain's mail servers (MX records)</div><div class="line"><code>dig MX gmail.com</code><button>Copy</button></div></div>
+  <div class="cmd"><div class="what">Look up a name. Run it twice and watch the TTL count down</div><div class="line"><code>dig google.com</code><button>Copy</button></div></div>
+  <div class="cmd"><div class="what">See DNSSEC block a domain with a broken signature</div><div class="line"><code>dig @1.1.1.1 dnssec-failed.org</code><button>Copy</button></div></div>
+  <div class="cmd"><div class="what">Clear the DNS cache on a Mac</div><div class="line"><code>sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder</code><button>Copy</button></div></div>
+
+  <h3>Any device</h3>
+  <p><a href="https://dnschecker.org">dnschecker.org</a> shows a record from many cities on one map, which is the easiest way to watch a DNS change spread.</p>
+
+  <h2>The interview answer</h2>
+  <div class="answer">DNS is a distributed, hierarchical system that turns domain names into IP addresses, and caching keeps it fast.</div>
+  <p class="small">The notes explain each word and the follow-up questions interviewers ask next.</p>
+
+  <h2>Next episode</h2>
+  <p>TCP vs UDP, and why DNS questions usually travel on UDP port 53.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="https://www.youtube.com/@KodeKatta">YouTube</a>
+      <a href="https://www.instagram.com/kodekatta">Instagram</a>
+      <a href="https://www.threads.com/@kodekatta">Threads</a>
+      <a href="../">All notes</a>
+    </div>
+    KodeKatta · Tech made simple, one concept a day. Notes licensed
+    <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>: share them with credit, just don't sell them.
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

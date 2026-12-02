@@ -1,0 +1,89 @@
+/* KodeKatta notes: brand kit colours (Ink, Marigold, Chalk, Terminal, Slate) and fonts. */
+:root {
+  --ink: #0F1419;
+  --slate: #2A3540;
+  --muted: #8A96A3;
+  --line: #22303B;
+  --card: #151D24;
+  --chalk: #F3F5F2;
+  --marigold: #FFB224;
+  --terminal: #4FD1A5;
+  --bg: var(--ink);
+  --text: var(--chalk);
+  --accent: var(--marigold);
+  --code-bg: #0A0E12;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #F7F8F5;
+    --text: #0F1419;
+    --muted: #4A5560;
+    --line: #DDE2DC;
+    --card: #FFFFFF;
+    --accent: #9A5B00;
+    --terminal: #0B7A57;
+    --code-bg: #0F1419;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+a { color: var(--accent); }
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+header.top { border-bottom: 1px solid var(--line); }
+header.top .wrap { display: flex; align-items: center; gap: 12px; padding-top: 14px; padding-bottom: 14px; }
+header.top img { width: 36px; height: 36px; border-radius: 10px; }
+.brand { font: 700 20px/1 "Space Grotesk", sans-serif; color: var(--text); text-decoration: none; letter-spacing: -0.3px; }
+.brand span { color: var(--marigold); }
+header.top nav { margin-left: auto; display: flex; gap: 16px; font-size: 15px; }
+header.top nav a { color: var(--muted); text-decoration: none; }
+header.top nav a:hover { color: var(--text); }
+h1, h2, h3 { font-family: "Space Grotesk", sans-serif; line-height: 1.15; letter-spacing: -0.5px; }
+h1 { font-size: clamp(30px, 6vw, 46px); margin: 8px 0 12px; }
+h2 { font-size: 26px; margin: 44px 0 12px; }
+h3 { font-size: 18px; margin: 24px 0 8px; color: var(--muted); letter-spacing: 0; }
+.eyebrow { font: 700 13px/1 "JetBrains Mono", monospace; letter-spacing: 2px; text-transform: uppercase; color: var(--terminal); margin-top: 40px; }
+.lead { font-size: 19px; color: var(--muted); margin: 0 0 24px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 8px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 13px 20px; border-radius: 12px;
+  font: 700 16px/1 "Space Grotesk", sans-serif; text-decoration: none; border: 1.5px solid var(--line); color: var(--text);
+}
+.btn.primary { background: var(--marigold); border-color: var(--marigold); color: #0F1419; }
+.btn:hover { filter: brightness(1.08); }
+.small { font-size: 14px; color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin: 16px 0; }
+.card {
+  display: block; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px;
+  color: var(--text); text-decoration: none;
+}
+a.card:hover { border-color: var(--marigold); }
+.card .num { font: 700 13px/1 "JetBrains Mono", monospace; color: var(--marigold); }
+.card .t { font: 700 20px/1.2 "Space Grotesk", sans-serif; margin: 8px 0 6px; }
+.card p { margin: 0; color: var(--muted); font-size: 15px; }
+ol.inside { padding-left: 22px; }
+ol.inside li { margin: 4px 0; }
+.cmd { margin: 10px 0; }
+.cmd .what { font-size: 15px; color: var(--muted); margin-bottom: 4px; }
+.cmd .line {
+  display: flex; align-items: stretch; background: var(--code-bg); border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+}
+.cmd code {
+  flex: 1; padding: 11px 14px; font: 15px/1.5 "JetBrains Mono", monospace; color: #E8F0EA; overflow-x: auto; white-space: pre;
+}
+.cmd button {
+  border: 0; border-left: 1px solid var(--line); background: transparent; color: var(--terminal); padding: 0 14px;
+  font: 700 13px/1 "JetBrains Mono", monospace; cursor: pointer;
+}
+.cmd button:hover { background: rgba(79, 209, 165, 0.1); }
+.answer {
+  background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--marigold); border-radius: 12px;
+  padding: 16px 18px; font-size: 18px;
+}
+footer { border-top: 1px solid var(--line); margin-top: 56px; padding: 24px 0 40px; color: var(--muted); font-size: 15px; }
+footer .links { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 10px; }
