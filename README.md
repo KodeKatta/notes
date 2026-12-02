@@ -9,7 +9,7 @@ command from the video, and the interview answers.
 
 | Episode | Notes |
 |---|---|
-| EP04 · DNS: How the Internet Finds Any Website | [page](https://kodekatta.github.io/notes/ep04-dns/) · [PDF](ep04-dns/kodekatta-ep04-dns-notes.pdf) |
+| EP04 · DNS: How the Internet Finds Any Website | [page](https://kodekatta.github.io/notes/ep04-dns/) · [PDF](ep04-dns/kodekatta-ep04-dns-notes.pdf) · [video](https://youtu.be/5_NBLA9GPV0) |
 
 Follow along: [YouTube](https://www.youtube.com/@KodeKatta) · [Instagram](https://www.instagram.com/kodekatta) ·
 [Threads](https://www.threads.com/@kodekatta)
